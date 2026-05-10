@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>李慧 (佳一) - 资深产品专家</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            inter: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background-color: #09090b; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "react": "https://esm.sh/react@18.3.1",
+      "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+      "framer-motion": "https://esm.sh/framer-motion@11.0.0?external=react,react-dom",
+      "lucide-react": "https://esm.sh/lucide-react@0.400.0?external=react,react-dom",
+      "tailwind-merge": "https://esm.sh/tailwind-merge@2.3.0"
+    }
+  }
+  </script>
+
+  <script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js"></script>
+
+  <script type="module">
+    const sourceCode = `
+import React, { useRef, useState } from "react";
+import { createRoot } from "react-dom/client";
+import { twMerge } from "tailwind-merge";
+import { MessageCircle, Mail, Smartphone, X, Zap } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+
+// --- Hero Section ---
+const HeroSection = () => {
+  return (
+    <section className="w-full flex flex-col items-center text-center gap-6">
+      <div className="relative mb-2">
+        <span className="absolute inset-0 rounded-full bg-gradient-to-tr from-pink-500 via-red-500 to-orange-400 opacity-60 blur-xl animate-pulse" />
+        <img
+          src="avatar.jpg"
+          alt="李慧(佳一)"
+          className="relative size-32 md:size-40 rounded-full border-4 border-zinc-800 shadow-2xl z-10 object-cover"
+          onError={(e) => { e.target.src = "https://api.dicebear.com/8.x/lorelei-neutral/svg?seed=LiHui" }}
+        />
+      </div>
+      <div className="space-y-2">
+        <h1 className="text-5xl md:text-6xl font-extrabold leading-tight tracking-tight drop-shadow-lg bg-gradient-to-b from-white to-zinc-400 bg-clip-text text-transparent">
+          李慧 (佳一)
+        </h1>
+        <p className="text-sm font-bold uppercase tracking-[0.3em] text-pink-500">
+          Senior Product Expert · 资深产品专家
+        </p>
+      </div>
+      <p className="text-xl md:text-2xl text-zinc-300 max-w-xl mx-auto font-normal leading-relaxed">
+        13年新零售/餐饮 SaaS 经验。擅长 B 端商业架构设计，主导 GMV 年复合增长达 200%。
+      </p>
+    </section>
+  );
+};
+
+// --- 指标统计模块 ---
+const MetricsBlock = () => {
+  const metrics = [
+    { label: "行业经验", value: "13年+" },
+    { label: "GMV增长", value: "200%" },
+    { label: "国家专利", value: "3项" },
+    { label: "赋能门店", value: "万店级" },
+  ];
+
+  return (
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full">
+      {metrics.map((m, i) => (
+        <div key={i} className="bg-zinc-900/50 border border-zinc-800 p-4 rounded-2xl text-center backdrop-blur-sm">
+          <div className="text-2xl font-bold text-white">{m.value}</div>
+          <div className="text-[10px] text-zinc-500 uppercase tracking-widest">{m.label}</div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+// --- 关于/能力模块 ---
+const AboutBlock = () => (
+  <div className="w-full rounded-3xl border border-zinc-800 bg-zinc-950/80 p-8 shadow-lg text-left font-inter space-y-6">
+    <div className="flex items-center gap-3 text-pink-500">
+      <Zap size={20} />
+      <h3 className="font-bold uppercase tracking-widest text-sm">核心哲学</h3>
+    </div>
+    <p className="text-lg md:text-xl text-zinc-200 font-light leading-relaxed">
+      坚持"第一性原理"，深耕 B 端复杂场景。通过 <span className="text-white font-medium">PMF 调研</span> 与 <span className="text-white font-medium">产品架构重构</span>，助力标杆客户如益禾堂、茶百道实现业务增长。
+    </p>
+  </div>
+);
+
+// --- 社交链接模块 ---
+const SocialsBlock = ({ onWxClick }) => {
+  const socialLinks = [
+    {
+      href: '#',
+      label: '微信扫码',
+      icon: React.createElement(MessageCircle, { size: 24 }),
+      bg: 'bg-green-600',
+      text: 'text-white',
+      isAction: true
+    },
+    {
+      href: 'mailto:1368208813@qq.com',
+      label: '发送邮件',
+      icon: React.createElement(Mail, { size: 24 }),
+      bg: 'bg-zinc-800',
+      text: 'text-white',
+    },
+    {
+      href: 'tel:13510771097',
+      label: '电话联系',
+      icon: React.createElement(Smartphone, { size: 24 }),
+      bg: 'bg-zinc-50',
+      text: 'text-zinc-900',
+    },
+  ];
+
+  return (
+    <div className="flex flex-wrap justify-center gap-4 w-full">
+      {socialLinks.map((link) => (
+        <a
+          key={link.label}
+          href={link.href}
+          onClick={link.isAction ? (e) => { e.preventDefault(); onWxClick(); } : undefined}
+          className={twMerge(
+            'flex items-center gap-3 rounded-full border border-zinc-800 px-8 py-4 text-base font-semibold shadow-lg transition-all duration-200 hover:scale-105 hover:shadow-xl hover:border-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-300 bg-opacity-90',
+            link.bg,
+            link.text
+          )}
+          style={{ minWidth: 160 }}
+        >
+          {link.icon}
+          <span>{link.label}</span>
+        </a>
+      ))}
+    </div>
+  );
+};
+
+// --- 联系/留言模块 ---
+const ConnectSection = () => {
+  const [message, setMessage] = useState("");
+  const [showToast, setShowToast] = useState(false);
+  const [error, setError] = useState("");
+  const inputRef = useRef(null);
+
+  const handleSend = (e) => {
+    e.preventDefault();
+    if (!message.trim()) {
+      setError("消息不能为空");
+      return;
+    }
+    setShowToast(true);
+    setMessage("");
+    setError("");
+    if (inputRef.current) inputRef.current.blur();
+    setTimeout(() => setShowToast(false), 2000);
+  };
+
+  return (
+    <section className="w-full flex flex-col items-center text-center gap-4 mt-8 relative">
+      <AnimatePresence>
+        {showToast && (
+          <motion.div 
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="fixed top-6 right-6 z-50 bg-pink-600 text-white px-6 py-3 rounded-xl shadow-lg font-semibold text-base"
+          >
+            感谢您的留言！
+          </motion.div>
+        )}
+      </AnimatePresence>
+      <p className="text-lg text-zinc-400 mb-4 max-w-md mx-auto font-normal">
+        对业务重构或 SaaS 架构感兴趣？给我留言，我会尽快回复。
+      </p>
+      <form onSubmit={handleSend} className="flex w-full max-w-md gap-2 items-center justify-center">
+        <input
+          ref={inputRef}
+          type="text"
+          value={message}
+          onChange={(e) => { setMessage(e.target.value); setError(""); }}
+          placeholder="输入您的合作意向..."
+          className={twMerge(
+            "flex-1 rounded-full border px-6 py-4 text-base text-zinc-100 placeholder-zinc-500 transition-colors focus:outline-none shadow-inner bg-zinc-900",
+            error ? "border-red-500" : "border-zinc-700 focus:border-pink-400"
+          )}
+        />
+        <button
+          type="submit"
+          className={twMerge(
+            "inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-red-500 via-pink-500 to-orange-400 px-8 py-4 text-base font-semibold text-white shadow-lg transition-all",
+            message.trim() ? "hover:scale-105 opacity-100" : "opacity-50 cursor-not-allowed"
+          )}
+          disabled={!message.trim()}
+        >
+          发送
+        </button>
+      </form>
+      {error && <div className="text-red-500 text-sm mt-1 font-medium">{error}</div>}
+    </section>
+  );
+};
+
+// --- 微信模态框 ---
+const QrModal = ({ isOpen, onClose }) => (
+  <AnimatePresence>
+    {isOpen && (
+      <motion.div 
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        className="fixed inset-0 z-[100] flex items-center justify-center px-6 bg-black/80 backdrop-blur-xl"
+        onClick={onClose}
+      >
+        <motion.div 
+          initial={{ scale: 0.9, y: 20 }}
+          animate={{ scale: 1, y: 0 }}
+          exit={{ scale: 0.9, y: 20 }}
+          className="relative z-10 w-full max-w-sm overflow-hidden rounded-[2.5rem] border border-white/10 bg-zinc-900 p-10 text-center shadow-2xl"
+          onClick={e => e.stopPropagation()}
+        >
+          <button onClick={onClose} className="absolute top-6 right-6 text-zinc-500 hover:text-white transition-colors">
+            <X size={24} />
+          </button>
+          <div className="space-y-8">
+            <h3 className="text-2xl font-bold">微信交流</h3>
+            <div className="bg-white p-4 rounded-3xl aspect-square">
+              <img src="info.png" alt="WeChat QR" className="w-full h-full object-contain" />
+            </div>
+            <p className="text-sm text-zinc-400 uppercase tracking-widest font-bold">Connect for Strategy</p>
+          </div>
+        </motion.div>
+      </motion.div>
+    )}
+  </AnimatePresence>
+);
+
+// --- 主页面组件 ---
+function App() {
+  const [isQrOpen, setIsQrOpen] = useState(false);
+
+  return (
+    <div className="min-h-screen w-full flex items-center justify-center bg-zinc-950 px-4 py-16 text-zinc-50 font-sans relative overflow-hidden">
+      <div className="absolute -top-32 -left-32 w-[600px] h-[600px] bg-gradient-to-tr from-pink-500/20 via-red-500/10 to-orange-400/5 rounded-full blur-[120px] animate-pulse pointer-events-none" />
+      <div className="absolute -bottom-32 -right-32 w-[600px] h-[600px] bg-gradient-to-bl from-blue-500/10 via-purple-500/5 to-transparent rounded-full blur-[120px] animate-pulse pointer-events-none" />
+
+      <div className="w-full max-w-2xl flex flex-col items-center gap-10 z-10">
+        <HeroSection />
+        <MetricsBlock />
+        <AboutBlock />
+        <SocialsBlock onWxClick={() => setIsQrOpen(true)} />
+        <ConnectSection />
+      </div>
+
+      <QrModal isOpen={isQrOpen} onClose={() => setIsQrOpen(false)} />
+    </div>
+  );
+}
+
+const root = createRoot(document.getElementById('root'));
+root.render(<App />);
+    `;
+
+    const result = Babel.transform(sourceCode, {
+      presets: ['react', 'typescript'],
+      filename: 'app.tsx'
+    });
+
+    const blob = new Blob([result.code], { type: 'application/javascript' });
+    const url = URL.createObjectURL(blob);
+    import(url);
+  </script>
+</body>
+</html>
